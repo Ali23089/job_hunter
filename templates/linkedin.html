@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}LinkedIn file{% endblock %}
+{% block crumb %}LinkedIn file{% endblock %}
+{% block content %}
+  <section class="page-heading"><div><div class="eyebrow">SAVED PAGE TOOL</div><h1>LinkedIn links<span class="heading-dot">.</span></h1><p>Extract job links from a LinkedIn Jobs page you saved in your browser.</p></div></section>
+  <section class="panel upload-panel">
+    <div class="panel-head"><div><h2>Choose an HTML file</h2><p>The file is read locally. Only extracted job links are saved.</p></div></div>
+    <form method="post" enctype="multipart/form-data" class="upload-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="file" name="html_file" accept=".html,.htm,text/html" required aria-label="Saved LinkedIn Jobs HTML page">
+      <button class="button button-dark" type="submit">Extract links</button>
+    </form>
+    <div class="hint-box">This tool reads a page you saved yourself; it does not fetch LinkedIn pages automatically. Save a Jobs listing page as HTML in your browser first.</div>
+  </section>
+  <section class="panel results-panel linkedin-results">
+    <div class="panel-head"><div><h2>{{ links|length }} extracted links</h2><p>From the latest file you uploaded</p></div>{% if links %}<a class="button button-light" href="{{ url_for('linkedin_download') }}">↓ Download CSV</a>{% endif %}</div>
+    {% if links %}<div class="link-list">{% for link in links %}<a href="{{ link }}" target="_blank" rel="noopener noreferrer">{{ link }} <span>↗</span></a>{% endfor %}</div>
+    {% else %}<div class="empty-state"><strong>No links extracted yet</strong><p>Upload a saved LinkedIn Jobs HTML page to begin.</p></div>{% endif %}
+  </section>
+{% endblock %}

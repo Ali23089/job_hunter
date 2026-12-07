@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Job Hunter{% endblock %} · Job Hunter</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='ui.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('overview') }}" aria-label="Job Hunter home">
+        <span class="brand-mark">JH</span>
+        <span><strong>Job Hunter</strong><small>Search workspace</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav aria-label="Main navigation">
+        <a class="nav-link {% if active == 'overview' %}active{% endif %}" href="{{ url_for('overview') }}"><span class="nav-icon">◫</span> Overview</a>
+        <a class="nav-link {% if active == 'jobs' %}active{% endif %}" href="{{ url_for('jobs') }}"><span class="nav-icon">▤</span> All jobs</a>
+        <a class="nav-link {% if active == 'new' %}active{% endif %}" href="{{ url_for('new_jobs') }}"><span class="nav-icon">✦</span> Latest new jobs <span class="nav-count">{{ new_jobs_count }}</span></a>
+        <a class="nav-link {% if active == 'linkedin' %}active{% endif %}" href="{{ url_for('linkedin') }}"><span class="nav-icon">↗</span> LinkedIn file</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="source-pill"><span class="live-dot"></span> Local MySQL database</div>
+        <p>Source: <a href="https://jobicy.com/" target="_blank" rel="noopener noreferrer">Jobicy</a><br>Daily collection · 9:17 AM PKT</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb">JOB HUNTER <span>/</span> {% block crumb %}Overview{% endblock %}</div>
+        <div class="top-actions">
+          <span class="source-tag"><span class="live-dot"></span> Jobicy feed</span>
+          <form method="post" action="{{ url_for('collect') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button class="button button-dark" type="submit">↻ <span>Refresh jobs</span></button>
+          </form>
+        </div>
+      </header>
+
+      <div class="content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for category, message in messages %}<div class="notice {{ category }}" role="status">{{ message }}</div>{% endfor %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+  </div>
+</body>
+</html>

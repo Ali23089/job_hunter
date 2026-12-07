@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block crumb %}Error{% endblock %}
+{% block content %}
+  <section class="panel error-panel"><div class="eyebrow">CONNECTION ISSUE</div><h1>{{ title }}</h1><p>{{ message }}</p><a class="button button-dark" href="{{ url_for('overview') }}">Try again →</a></section>
+{% endblock %}

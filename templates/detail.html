@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ job.title }}{% endblock %}
+{% block crumb %}Job details{% endblock %}
+{% block content %}
+  <a class="back-link" href="{{ url_for('jobs') }}">← Back to all jobs</a>
+  <section class="detail-hero panel">
+    <div class="detail-top"><span class="company-avatar large">{{ (job.company or 'J')[0] | upper }}</span><span class="detail-source">JOBICY LISTING</span></div>
+    <h1>{{ job.title }}</h1><p class="detail-company">{{ job.company }}</p>
+    <div class="detail-tags"><span>◎ {{ job.location or 'Location not listed' }}</span><span>▦ {{ job.job_type or 'Type not listed' }}</span><span>◈ {{ job.category or 'General' }}</span></div>
+    <a class="button button-dark apply-button" href="{{ job.url }}" target="_blank" rel="noopener noreferrer">Open original job ↗</a>
+  </section>
+  <div class="detail-grid">
+    <section class="panel description-panel"><div class="panel-head"><h2>About this role</h2></div><p class="description-text">{{ job.description or 'No description was supplied by the feed. Open the original listing for full details.' }}</p></section>
+    <section class="panel facts-panel"><div class="panel-head"><h2>Listing details</h2></div>
+      <div class="status-row"><span>Posted</span><strong>{{ job.pub_date[:10] or 'Unknown' }}</strong></div>
+      <div class="status-row"><span>First collected</span><strong>{{ job.first_seen[:10] }}</strong></div>
+      <div class="status-row"><span>Last seen</span><strong>{{ job.last_seen[:10] }}</strong></div>
+      <div class="status-row"><span>Source</span><strong>{{ job.source }}</strong></div>
+      <div class="hint-box">Saved listings may have closed. Check the original page before applying.</div>
+    </section>
+  </div>
+{% endblock %}

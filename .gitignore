@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+database.env
+*.py[cod]
+*.sqlite3
+jobs.json
+job_links.csv
+jobs.csv
+python_jobs.csv
+new_jobs.csv
+linkedin_links.csv
+ui_*.png
+ui_server*.log
+.local_backups/

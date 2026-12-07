@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Overview{% endblock %}
+{% block crumb %}Overview{% endblock %}
+{% block content %}
+  <section class="page-heading">
+    <div><div class="eyebrow">YOUR JOB SEARCH, ORGANIZED</div><h1>Overview<span class="heading-dot">.</span></h1>
+    <p>A clear view of every opportunity collected from the Jobicy feed.</p></div>
+    <a class="button button-light" href="{{ url_for('jobs') }}">Browse all jobs <span>→</span></a>
+  </section>
+
+  <div class="metrics">
+    <div class="metric"><span class="metric-icon blue">▤</span><span class="metric-label">Jobs in database</span><strong>{{ summary.total }}</strong><small>Saved opportunities</small></div>
+    <div class="metric"><span class="metric-icon violet">◈</span><span class="metric-label">Companies</span><strong>{{ summary.companies }}</strong><small>Unique employers</small></div>
+    <div class="metric"><span class="metric-icon amber">◎</span><span class="metric-label">Locations</span><strong>{{ summary.locations }}</strong><small>Location labels</small></div>
+    <div class="metric"><span class="metric-icon green">✦</span><span class="metric-label">Latest new jobs</span><strong>{{ new_jobs_count }}</strong><small>From the latest run</small></div>
+  </div>
+
+  <div class="two-column">
+    <section class="panel categories-panel">
+      <div class="panel-head"><div><h2>Top categories</h2><p>Where current saved jobs are concentrated</p></div></div>
+      {% if summary.categories %}
+        <div class="category-list">
+        {% for item in summary.categories %}
+          <div class="category-item"><div class="category-line"><span>{{ item.category }}</span><strong>{{ item.total }}</strong></div>
+            <div class="bar-track"><span class="bar-fill bar-{{ (((item.total / summary.total) * 10) | round(0, 'ceil')) | int }}"></span></div></div>
+        {% endfor %}
+        </div>
+      {% else %}<p class="empty-small">Collect jobs to see category trends.</p>{% endif %}
+    </section>
+    <section class="panel sync-panel">
+      <div class="panel-head"><div><h2>Collection status</h2><p>Your local pipeline at a glance</p></div></div>
+      <div class="status-row"><span>Database</span><strong><span class="status-dot"></span> MariaDB / MySQL</strong></div>
+      <div class="status-row"><span>Data source</span><strong>Jobicy RSS</strong></div>
+      <div class="status-row"><span>Last seen</span><strong>{{ summary.last_sync[:16].replace('T', ' ') if summary.last_sync else 'Never' }} UTC</strong></div>
+      <div class="status-row"><span>Daily task</span><strong>9:17 AM PKT</strong></div>
+      <div class="hint-box">Jobs remain in your database after leaving the feed. Always confirm a listing is open before applying.</div>
+    </section>
+  </div>
+
+  <section class="panel recent-panel">
+    <div class="panel-head"><div><h2>Recently added</h2><p>The newest records in your database</p></div><a class="text-link" href="{{ url_for('jobs', sort='added') }}">View all →</a></div>
+    {% if latest %}<div class="job-stack">
+      {% for job in latest %}
+      <a class="job-row" href="{{ url_for('job_detail', job_id=job.job_id) }}">
+        <span class="company-avatar">{{ (job.company or 'J')[0] | upper }}</span>
+        <span class="job-main"><strong>{{ job.title }}</strong><small>{{ job.company }} <span>·</span> {{ job.location }}</small></span>
+        <span class="job-category">{{ job.category or 'General' }}</span><span class="row-arrow">↗</span>
+      </a>
+      {% endfor %}
+    </div>{% else %}<div class="empty-state">No jobs have been collected yet.</div>{% endif %}
+  </section>
+{% endblock %}
